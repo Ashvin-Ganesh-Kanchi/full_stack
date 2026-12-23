@@ -1,0 +1,83 @@
+@keyframes rc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rc-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rc-slide-in {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes rc-pulse-rail {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+
+.animate-fade-up {
+  animation: rc-fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-in {
+  animation: rc-slide-in 0.3s ease-out both;
+}
+
+.animate-rail-nudge {
+  animation: rc-pulse-rail 2.4s ease-in-out infinite;
+}
+
+.hero-bg {
+  background:
+    radial-gradient(ellipse at 85% 20%, rgba(249, 115, 22, 0.22) 0%, transparent 45%),
+    radial-gradient(ellipse at 12% 80%, rgba(56, 189, 248, 0.18) 0%, transparent 50%),
+    linear-gradient(135deg, #061e47 0%, #0b3b8c 55%, #16429c 100%);
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.card-hover {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -8px rgba(11, 59, 140, 0.14);
+}
+
+.glass-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.spinner-ring {
+  border-radius: 9999px;
+  border: 3px solid #dbeafe;
+  border-top-color: #ea580c;
+  animation: rc-spin 0.75s linear infinite;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Print layout for E-Tickets */
+@media print {
+  header, footer, .no-print, .toast-root { display: none !important; }
+  body { background: #fff !important; }
+  .print-ticket-card {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

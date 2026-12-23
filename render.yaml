@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: railconnect-india
+    env: docker
+    plan: free
+    envVars:
+      - key: DB_MODE
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SECRET_KEY
+        generateValue: true
